@@ -72,7 +72,6 @@ Evaluación experimental. Los resultados de asignación dependen de los escenari
 Controles de seguridad en memoria. El bloqueo por intentos fallidos de inicio de sesión y el límite de solicitudes se mantienen en la memoria de un único proceso del backend, por lo que no se comparten si la API se escala a varias instancias.
 
 Historial de acciones. El historial de acciones operacionales se guarda en un archivo JSON (historial_acciones.json) y no en la base de datos.
-Dependencia de servicios externos. Las funciones que utilizan cartografía, servicios meteorológicos o conectividad externa pueden verse afectadas por interrupciones, límites de uso o datos no disponibles. Su comportamiento ante estas situaciones debe documentarse y verificarse mediante pruebas.
 
 Dependencia de servicios externos. Las funciones que utilizan cartografía, servicios meteorológicos o conectividad externa pueden verse afectadas por interrupciones, límites de uso o datos no disponibles. Su comportamiento ante estas situaciones debe documentarse y verificarse mediante pruebas.
 
@@ -216,7 +215,7 @@ Abrir http://localhost:5173. En local el frontend se conecta automáticamente a 
 
 ### 6. Cuentas de acceso
 
-En desarrollo local, el backend habilita cuentas de prueba para los roles administrador, visualizador y soporte, definidas en `src/backend/core/auth.py`. Las credenciales se entregan al equipo y al evaluador por un canal privado; no se publican en este repositorio. En producción (`APP_ENV=production`) solo se habilitan las cuentas configuradas en `OPERADORES_BCRYPT_JSON`.
+En desarrollo local, el backend habilita cuentas de prueba para los roles administrador, visualizador y soporte, definidas en `src/backend/core/auth.py`. Estas cuentas de demostración solo funcionan en entorno local y su clave se utiliza en las pruebas automatizadas del repositorio. En producción (`APP_ENV=production`) solo se habilitan las cuentas configuradas en `OPERADORES_BCRYPT_JSON`.
 
 ### Variables de entorno principales
 
