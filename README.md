@@ -13,7 +13,7 @@ Proyecto APT de la asignatura Capstone (PTY4614, sección 002D) — Ingeniería 
 
 **Versión publicada:** https://alerta360-zeta.vercel.app/
 
-> Prototipo académico. No está integrado con instituciones reales (Bomberos, SAMU, SENAPRED) y utiliza datos simulados y públicos.
+> Prototipo académico. No está integrado con instituciones reales (Bomberos ni SENAPRED) y utiliza datos simulados y públicos.
 
 ## Contenido
 
@@ -59,7 +59,7 @@ Además, la incorporación de mapas interactivos y predicciones de demanda media
 Su principal aporte consiste en ofrecer una plataforma que reúne información operacional, recomendaciones explicables y análisis predictivo, manteniendo la decisión final bajo responsabilidad del personal autorizado. De esta manera, el proyecto establece una base tecnológica que podría contribuir a mejorar los procesos de coordinación y asignación de recursos, una vez validado con datos reales y en colaboración con las instituciones correspondientes.
 
 ### Limitaciones
-Datos sintéticos. El sistema trabaja con datos simulados, construidos a partir de información pública, y está limitado a la Región de Valparaíso; sus emergencias no corresponden a casos reales. El conjunto inicial de entrenamiento contiene información generada para representar patrones plausibles, por lo que el desempeño obtenido describe principalmente el comportamiento sobre esos datos y no garantiza resultados equivalentes frente a emergencias reales.
+Datos sintéticos. El sistema trabaja con datos simulados, construidos a partir de información pública, y está limitado a la Región de Valparaíso. Sus emergencias no corresponden a casos reales. El conjunto inicial de entrenamiento contiene información generada para representar patrones plausibles, por lo que el desempeño obtenido describe principalmente el comportamiento sobre esos datos y no garantiza resultados equivalentes frente a emergencias reales.
 
 Cobertura predictiva. El catálogo territorial contiene 281 zonas, mientras que la versión predictiva verificada entrega estimaciones para 14 zonas por bloque. Que una zona exista en la base de datos no implica que cuente con datos suficientes, entrenamiento o predicciones disponibles.
 
@@ -163,7 +163,7 @@ cd Alerta360
 
 ```bash
 cd docker
-cp .env.example .env        # completar con credenciales locales; nunca subir el .env
+cp .env.example .env        # completar con credenciales locales y nunca subir el .env
 docker compose up -d db
 ```
 
@@ -211,7 +211,7 @@ npm install
 npm run dev
 ```
 
-Abrir http://localhost:5173. En local el frontend se conecta automáticamente a `http://localhost:8000`; para otro backend, definir la variable `VITE_API_URL`.
+Abrir http://localhost:5173. En local el frontend se conecta automáticamente a `http://localhost:8000`. Para otro backend, definir la variable `VITE_API_URL`.
 
 ### 6. Cuentas de acceso
 
@@ -221,8 +221,8 @@ En desarrollo local, el backend habilita cuentas de prueba para los roles admini
 
 | Variable | Archivo | Uso |
 |---|---|---|
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `docker/.env` y `src/backend/.env` | Credenciales de PostgreSQL; deben coincidir en ambos archivos |
-| `DATABASE_URL` | `src/backend/.env` | Conexión a PostgreSQL en una sola URL (alternativa a las variables anteriores; se usa con Supabase) |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `docker/.env` y `src/backend/.env` | Credenciales de PostgreSQL, deben coincidir en ambos archivos |
+| `DATABASE_URL` | `src/backend/.env` | Conexión a PostgreSQL en una sola URL (alternativa a las variables anteriores, se usa con Supabase) |
 | `JWT_SECRET_KEY` | `src/backend/.env` | Clave de firma de las sesiones |
 | `OSRM_URL` | `src/backend/.env` | Dirección del motor de rutas (por defecto `http://localhost:5001`) |
 | `CORS_ORIGINS` | `src/backend/.env` | Orígenes permitidos (por defecto `http://localhost:5173`) |
